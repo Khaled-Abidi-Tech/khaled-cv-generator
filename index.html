@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Créez et imprimez un CV personnalisé directement dans le navigateur avec le générateur de CV de Khaled Abidi.">
+    <meta name="author" content="Khaled Abidi">
+    <title>Khaled Abidi — Générateur de CV</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/script.js"></script>
+</head>
+<body>
+    <header class="page-header">
+        <p class="page-header__eyebrow">CV simple, rapide et personnalisé</p>
+        <h1>Khaled Abidi — Générateur de CV</h1>
+        <p class="page-header__intro">
+            Renseignez vos informations et visualisez immédiatement votre CV.
+        </p>
+    </header>
+
+    <main class="generator-layout">
+        <section class="editor-panel" aria-labelledby="formulaire-titre">
+            <div class="panel-heading">
+                <h2 id="formulaire-titre">Vos informations</h2>
+                <p>Tous les champs sont facultatifs.</p>
+            </div>
+
+            <form id="form-cv">
+                <fieldset>
+                    <legend>Informations personnelles</legend>
+
+                    <label for="nom">Nom complet</label>
+                    <input type="text" id="nom" name="nom" autocomplete="name">
+
+                    <label for="courriel">Courriel</label>
+                    <input type="email" id="courriel" name="courriel" autocomplete="email">
+
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+
+                    <label for="ville">Ville et province</label>
+                    <input type="text" id="ville" name="ville" autocomplete="address-level2">
+
+                    <label for="profil">Profil professionnel</label>
+                    <textarea id="profil" name="profil" rows="5"></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Expérience professionnelle</legend>
+
+                    <div id="experiences-container">
+                        <article class="entry-card experience-item">
+                            <label>
+                                <span>Titre du poste</span>
+                                <input type="text" data-field="poste">
+                            </label>
+
+                            <label>
+                                <span>Entreprise</span>
+                                <input type="text" data-field="entreprise">
+                            </label>
+
+                            <label>
+                                <span>Dates</span>
+                                <input type="text" data-field="dates">
+                            </label>
+
+                            <label>
+                                <span>Responsabilités</span>
+                                <textarea data-field="description" rows="4"></textarea>
+                            </label>
+                        </article>
+                    </div>
+
+                    <button id="ajouter-experience" class="secondary-button" type="button">
+                        + Ajouter une expérience
+                    </button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Formation</legend>
+
+                    <div id="formations-container">
+                        <article class="entry-card formation-item">
+                            <label>
+                                <span>Diplôme ou programme</span>
+                                <input type="text" data-field="diplome">
+                            </label>
+
+                            <label>
+                                <span>Établissement</span>
+                                <input type="text" data-field="etablissement">
+                            </label>
+
+                            <label>
+                                <span>Dates</span>
+                                <input type="text" data-field="dates">
+                            </label>
+                        </article>
+                    </div>
+
+                    <button id="ajouter-formation" class="secondary-button" type="button">
+                        + Ajouter une formation
+                    </button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Compétences et présentation</legend>
+
+                    <label for="competences">Compétences séparées par des virgules</label>
+                    <input type="text" id="competences" name="competences">
+
+                    <label for="couleur">Couleur du thème</label>
+                    <select id="couleur" name="couleur">
+                        <option value="bleu">Bleu</option>
+                        <option value="vert">Vert</option>
+                        <option value="bordeaux">Bordeaux</option>
+                    </select>
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="apercu-titre">
+            <div class="panel-heading">
+                <h2 id="apercu-titre">Aperçu du CV</h2>
+                <p>Votre aperçu se met à jour pendant la saisie.</p>
+            </div>
+
+            <article id="cv" class="cv bleu" aria-label="Aperçu du CV">
+                <header class="cv__header">
+                    <h2 id="cv-nom">Votre nom</h2>
+                    <p id="cv-coordonnees">Courriel - Téléphone - Ville</p>
+                </header>
+
+                <section class="cv__section">
+                    <h3>Profil professionnel</h3>
+                    <p id="cv-profil">Votre profil professionnel</p>
+                </section>
+
+                <section class="cv__section">
+                    <h3>Expérience professionnelle</h3>
+                    <div id="cv-experiences"></div>
+                </section>
+
+                <section class="cv__section">
+                    <h3>Formation</h3>
+                    <div id="cv-formations"></div>
+                </section>
+
+                <section class="cv__section">
+                    <h3>Compétences</h3>
+                    <ul id="cv-competences">
+                        <li>Vos compétences</li>
+                    </ul>
+                </section>
+            </article>
+
+            <button id="bouton-imprimer" class="print-button" type="button">
+                Imprimer ou enregistrer en PDF
+            </button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Créé par <strong>Khaled Abidi</strong>.
+    </footer>
+
+    <template id="experience-template">
+        <article class="entry-card experience-item">
+            <label>
+                <span>Titre du poste</span>
+                <input type="text" data-field="poste">
+            </label>
+
+            <label>
+                <span>Entreprise</span>
+                <input type="text" data-field="entreprise">
+            </label>
+
+            <label>
+                <span>Dates</span>
+                <input type="text" data-field="dates">
+            </label>
+
+            <label>
+                <span>Responsabilités</span>
+                <textarea data-field="description" rows="4"></textarea>
+            </label>
+        </article>
+    </template>
+
+    <template id="formation-template">
+        <article class="entry-card formation-item">
+            <label>
+                <span>Diplôme ou programme</span>
+                <input type="text" data-field="diplome">
+            </label>
+
+            <label>
+                <span>Établissement</span>
+                <input type="text" data-field="etablissement">
+            </label>
+
+            <label>
+                <span>Dates</span>
+                <input type="text" data-field="dates">
+            </label>
+        </article>
+    </template>
+</body>
+</html>
