@@ -24,7 +24,7 @@ Ensuite, ouvrez `http://localhost:8000/`.
 
 Le projet est publié sur GitHub Pages :
 
-https://khaledabidi42-lgtm.github.io/khaled-cv-generator/
+https://khaled-abidi-tech.github.io/khaled-cv-generator/
 
 Source de publication : branche `main`, dossier racine.
 
