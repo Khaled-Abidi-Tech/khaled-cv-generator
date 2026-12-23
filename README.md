@@ -31,3 +31,11 @@ Source de publication : branche `main`, dossier racine.
 ## Auteur
 
 Khaled Abidi
+
+## English overview
+
+Interactive static résumé builder demonstrating dynamic form rendering, repeatable sections, responsive preview and print styles. PDF export uses the browser’s print dialog.
+
+## Portfolio professionnel / Developer portfolio
+
+[Case studies · Études de cas](https://khaled-abidi-tech.github.io/#projects)
